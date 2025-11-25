@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personagens Sanrio</title>
+    <style>
+       
+        :root {
+            --bg-body: #FFF0F5;       
+            --menu-bg: #E6E6FA;       
+            --card-bg: #FFFFFF;       
+            --btn-color: #FFB6C1;     
+            --btn-hover: #FFC0CB;     
+            --text-color: #777;
+        }
+
+        body {
+            font-family: 'Cambria', 'Cochin', Georgia, serif;
+            background-color: var(--bg-body);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            text-align: center;
+            color: #DB7093; 
+            margin-bottom: 20px;
+        }
+
+       
+        .container {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            overflow: hidden; 
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+       
+        .menu-lateral {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 10px;
+            border-right: 2px dashed #FFB6C1;
+        }
+
+       
+        .btn-personagem {
+            background-color: var(--btn-color);
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            text-align: left;
+        }
+
+        .btn-personagem:hover {
+            background-color: var(--btn-hover);
+            transform: translateX(5px);
+        }
+
+        .btn-personagem.ativo {
+            background-color: #DB7093;
+        }
+
+        
+        .tela-visualizacao {
+            flex: 2;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            overflow-y: auto;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tela-visualizacao img {
+            max-width: 200px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 4px solid var(--menu-bg);
+        }
+
+        .tela-visualizacao h3 {
+            font-size: 2em;
+            color: #DB7093;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                height: auto; 
+                overflow-y: auto;
+            }
+
+            .container {
+                flex-direction: column; 
+                height: auto;
+                overflow: visible;
+            }
+
+            .menu-lateral {
+                flex: none;
+                height: 200px; 
+                border-right: none;
+                border-bottom: 2px dashed #FFB6C1;
+                margin-bottom: 20px;
+                padding-bottom: 15px;
+            }
+
+            .tela-visualizacao {
+                min-height: 500px; 
+            }
+            
+            h1 {
+                font-size: 1.5rem; 
+            }
+        }
+        
+    </style>
+</head>
+<body>
+
+    <h1>✨ ESCOLHA UM PERSONAGEM PARA SABER MAIS ✨</h1>
+    
+    <div class="container">
+        <div class="menu-lateral" id="menu">
+            <p style="text-align: center;">Carregando lista...</p>
+        </div>
+
+        <div class="tela-visualizacao" id="tela">
+            <p>Selecione um personagem ao lado para ver a descrição.</p>
+        </div>
+    </div>
+
+    <script src="webscrapping.js"></script>
+</body>
+</html>
